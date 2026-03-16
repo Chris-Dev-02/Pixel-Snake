@@ -1,0 +1,48 @@
+[gd_resource type="Theme" load_steps=12 format=3 uid="uid://cmsxd5vj3121"]
+
+[ext_resource type="Texture2D" uid="uid://p0kf2q138wwq" path="res://Assets/Sprites/Buttons.png" id="1_jsctf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqu1l"]
+atlas = ExtResource("1_jsctf")
+region = Rect2(96, 0, 96, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ahbh"]
+texture = SubResource("AtlasTexture_hqu1l")
+modulate_color = Color(0.294118, 0.294118, 0.294118, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tlnwl"]
+atlas = ExtResource("1_jsctf")
+region = Rect2(96, 0, 96, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nr5xs"]
+texture = SubResource("AtlasTexture_tlnwl")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c51rp"]
+atlas = ExtResource("1_jsctf")
+region = Rect2(96, 0, 96, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v8ley"]
+texture = SubResource("AtlasTexture_c51rp")
+modulate_color = Color(0.47451, 0.47451, 0.47451, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3k83v"]
+atlas = ExtResource("1_jsctf")
+region = Rect2(96, 0, 96, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aocla"]
+texture = SubResource("AtlasTexture_3k83v")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3tnt"]
+atlas = ExtResource("1_jsctf")
+region = Rect2(96, 32, 96, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e8m65"]
+texture = SubResource("AtlasTexture_q3tnt")
+modulate_color = Color(0.0980392, 0.0980392, 0.0980392, 1)
+
+[resource]
+Button/styles/disabled = SubResource("StyleBoxTexture_6ahbh")
+Button/styles/focus = SubResource("StyleBoxTexture_nr5xs")
+Button/styles/hover = SubResource("StyleBoxTexture_v8ley")
+Button/styles/normal = SubResource("StyleBoxTexture_aocla")
+Button/styles/pressed = SubResource("StyleBoxTexture_e8m65")
