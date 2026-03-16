@@ -1,0 +1,60 @@
+[gd_scene load_steps=8 format=3 uid="uid://b8mcqwdhr1y75"]
+
+[ext_resource type="Script" path="res://Scripts/theme_selector.gd" id="1_lw7qs"]
+[ext_resource type="Theme" uid="uid://p0f27w6ci88r" path="res://SavedProps/Themes/Buttons/SquareButtonTheme.tres" id="2_38r6i"]
+[ext_resource type="Texture2D" uid="uid://bb4xu4rq0w6yx" path="res://Assets/Sprites/snake_assets_old_2.png" id="3_a5waa"]
+[ext_resource type="Script" path="res://Scripts/skin_texture_rect.gd" id="4_gdjlj"]
+[ext_resource type="Texture2D" uid="uid://p0kf2q138wwq" path="res://Assets/Sprites/Buttons.png" id="5_43kag"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0vk3"]
+atlas = ExtResource("3_a5waa")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mflnk"]
+atlas = ExtResource("5_43kag")
+region = Rect2(0, 0, 32, 32)
+
+[node name="SkinSelector" type="Control" groups=["ThemeSelectors"]]
+clip_contents = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 100.0
+script = ExtResource("1_lw7qs")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_38r6i")
+
+[node name="SkinTexture" type="TextureRect" parent="Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_a0vk3")
+stretch_mode = 4
+script = ExtResource("4_gdjlj")
+
+[node name="ModulatingTexture" type="TextureRect" parent="Button"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_mflnk")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

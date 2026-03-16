@@ -1,0 +1,99 @@
+[gd_scene load_steps=3 format=3 uid="uid://bq27je0d3rfe8"]
+
+[ext_resource type="Script" path="res://Scripts/UI/game_ui.gd" id="1_gp2dk"]
+[ext_resource type="FontFile" uid="uid://djcxilhsly26p" path="res://Assets/Fonts/Pixellari.ttf" id="2_5dggw"]
+
+[node name="GameplayUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gp2dk")
+
+[node name="Stats" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 60.0
+grow_horizontal = 2
+
+[node name="Panel" type="Panel" parent="Stats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Stats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Stats/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="TimeTitle" type="Label" parent="Stats/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_fonts/font = ExtResource("2_5dggw")
+text = "Time:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeCounter" type="Label" parent="Stats/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_fonts/font = ExtResource("2_5dggw")
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Stats/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="LenghtTitle" type="Label" parent="Stats/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_fonts/font = ExtResource("2_5dggw")
+text = "Lenght:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LenghtCounter" type="Label" parent="Stats/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_fonts/font = ExtResource("2_5dggw")
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Stats/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="PointsTitle" type="Label" parent="Stats/HBoxContainer/VBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_fonts/font = ExtResource("2_5dggw")
+text = "Points:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointsCounter" type="Label" parent="Stats/HBoxContainer/VBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_fonts/font = ExtResource("2_5dggw")
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1

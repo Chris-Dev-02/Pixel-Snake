@@ -1,0 +1,141 @@
+[gd_scene load_steps=6 format=3 uid="uid://c74n4aurv8ps4"]
+
+[ext_resource type="Theme" uid="uid://cmsxd5vj3121" path="res://SavedProps/Themes/Buttons/XLargeButtonTheme.tres" id="1_m36en"]
+[ext_resource type="Script" path="res://Scripts/UI/main_panel.gd" id="1_rwd6b"]
+[ext_resource type="FontFile" uid="uid://djcxilhsly26p" path="res://Assets/Fonts/Pixellari.ttf" id="2_7bb1y"]
+[ext_resource type="PackedScene" uid="uid://dbvvst7qmaafx" path="res://Scenes/UI/Components/exit_game_panel.tscn" id="3_8rr37"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2unkf"]
+
+[node name="MainPanel" type="Control" node_paths=PackedStringArray("exit_panel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rwd6b")
+exit_panel = NodePath("ExitGamePanel")
+
+[node name="MainMenuTitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -223.5
+offset_top = -187.5
+offset_right = 223.5
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_7bb1y")
+theme_override_font_sizes/font_size = 140
+text = "PIXEL SNAKE
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = 80.0
+offset_right = 499.998
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayGameButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_m36en")
+
+[node name="Label" type="Label" parent="HBoxContainer/PlayGameButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -13.0
+offset_right = 40.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_7bb1y")
+theme_override_font_sizes/font_size = 40
+text = "PLAY GAME"
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2unkf")
+
+[node name="SelectSkinButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_m36en")
+
+[node name="Label" type="Label" parent="HBoxContainer/SelectSkinButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -13.0
+offset_right = 40.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_7bb1y")
+theme_override_font_sizes/font_size = 40
+text = "SKINS
+"
+
+[node name="VSeparator2" type="VSeparator" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2unkf")
+
+[node name="ExitButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_m36en")
+
+[node name="Label" type="Label" parent="HBoxContainer/ExitButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -13.0
+offset_right = 40.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_7bb1y")
+theme_override_font_sizes/font_size = 40
+text = "EXIT
+"
+
+[node name="ExitGamePanel" parent="." instance=ExtResource("3_8rr37")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="HBoxContainer/PlayGameButton" to="." method="_on_play_game_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/SelectSkinButton" to="." method="_on_select_skin_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

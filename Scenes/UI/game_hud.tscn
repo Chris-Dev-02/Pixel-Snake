@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://dbxt4rf3bu136"]
+
+[ext_resource type="Script" path="res://Scripts/main_menu_hud.gd" id="1_mm78e"]
+[ext_resource type="PackedScene" uid="uid://bq27je0d3rfe8" path="res://Scenes/UI/Pages/game_ui.tscn" id="10_6jdoe"]
+[ext_resource type="PackedScene" uid="uid://bf5ptrkr7inbl" path="res://Scenes/UI/Pages/start_menu.tscn" id="10_o2wy8"]
+[ext_resource type="PackedScene" uid="uid://bun1hpnp1b2bm" path="res://Scenes/UI/Pages/game_over.tscn" id="12_k2alp"]
+[ext_resource type="PackedScene" uid="uid://bhyme3n2x7sy4" path="res://Scenes/UI/Pages/ad_panel.tscn" id="13_ritgm"]
+
+[node name="GameHUD" type="CanvasLayer"]
+script = ExtResource("1_mm78e")
+
+[node name="StartMenu" parent="." instance=ExtResource("10_o2wy8")]
+
+[node name="DifficultyPanel" parent="StartMenu" index="1" node_paths=PackedStringArray("game_ui")]
+visible = false
+game_ui = NodePath("../../GameplayUI")
+
+[node name="SkinPanel" parent="StartMenu" index="2"]
+visible = false
+
+[node name="GameplayUI" parent="." node_paths=PackedStringArray("game_over") instance=ExtResource("10_6jdoe")]
+visible = false
+game_over = NodePath("../GameOverUI")
+
+[node name="GameOverUI" parent="." node_paths=PackedStringArray("main_panel") instance=ExtResource("12_k2alp")]
+visible = false
+main_panel = NodePath("../StartMenu/MainPanel")
+
+[node name="Control" parent="GameOverUI" index="3" node_paths=PackedStringArray("ad_panel")]
+ad_panel = NodePath("../../AdScreen")
+
+[node name="AdScreen" parent="." instance=ExtResource("13_ritgm")]
+visible = false
+
+[editable path="StartMenu"]
+[editable path="GameplayUI"]
+[editable path="GameOverUI"]
+[editable path="GameOverUI/Control"]

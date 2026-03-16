@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://bg4rd8gq1ukuq"]
+
+[ext_resource type="Script" path="res://Scripts/Player/snake_head.gd" id="1_62o2g"]
+[ext_resource type="Texture2D" uid="uid://cfpja0jgq825u" path="res://Assets/Sprites/snake_assets_old.png" id="2_2ayuk"]
+[ext_resource type="Script" path="res://Scripts/skin_texture_sprite.gd" id="3_v7x6c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o8tbe"]
+radius = 15.1327
+
+[node name="SnakeHead" type="Area2D"]
+script = ExtResource("1_62o2g")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("2_2ayuk")
+hframes = 12
+vframes = 5
+frame = 12
+script = ExtResource("3_v7x6c")
+body = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_o8tbe")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

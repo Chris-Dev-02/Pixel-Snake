@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://t6mvaaj4844w"]
+
+[ext_resource type="Script" path="res://Scripts/Player/snake.gd" id="1_i1ghr"]
+
+[node name="Snake" type="Node2D" groups=["SnakeController"]]
+script = ExtResource("1_i1ghr")
+
+[node name="Marker2D" type="Marker2D" parent="."]

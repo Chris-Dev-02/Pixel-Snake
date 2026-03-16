@@ -1,0 +1,414 @@
+[gd_scene load_steps=14 format=3 uid="uid://bwxn2tflabjq7"]
+
+[ext_resource type="Texture2D" uid="uid://p0kf2q138wwq" path="res://Assets/Sprites/Buttons.png" id="1_nbgim"]
+[ext_resource type="Script" path="res://Scripts/unlock_panel.gd" id="1_o5p05"]
+[ext_resource type="Theme" uid="uid://cxxnpin1le5ga" path="res://SavedProps/Themes/Buttons/LargeButtonTheme.tres" id="3_dcs63"]
+[ext_resource type="Texture2D" uid="uid://cfpja0jgq825u" path="res://Assets/Sprites/snake_assets_old.png" id="3_jvl43"]
+[ext_resource type="FontFile" uid="uid://djcxilhsly26p" path="res://Assets/Fonts/Pixellari.ttf" id="4_soxyq"]
+[ext_resource type="Script" path="res://Scripts/skin_texture_rect.gd" id="5_ioo40"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yoa0"]
+atlas = ExtResource("1_nbgim")
+region = Rect2(32, 0, 64, 32)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dnj0b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oo3fi"]
+atlas = ExtResource("3_jvl43")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_llf63"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5h52"]
+atlas = ExtResource("3_jvl43")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bvfio"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ltopa"]
+
+[node name="UnlockPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o5p05")
+
+[node name="Background" type="TextureRect" parent="."]
+self_modulate = Color(0, 0, 0, 0.615686)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_0yoa0")
+
+[node name="UnlockPanel_deprecated" type="HBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 340.0
+offset_top = 210.0
+offset_right = -340.0
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VSeparator" type="VSeparator" parent="UnlockPanel_deprecated"]
+layout_mode = 2
+size_flags_horizontal = 7
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dnj0b")
+
+[node name="Control" type="Control" parent="UnlockPanel_deprecated"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SkinTexture" type="TextureRect" parent="UnlockPanel_deprecated/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.0
+offset_top = -50.0
+offset_right = 55.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+texture = SubResource("AtlasTexture_oo3fi")
+stretch_mode = 4
+
+[node name="VSeparator2" type="VSeparator" parent="UnlockPanel_deprecated"]
+layout_mode = 2
+size_flags_horizontal = 7
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dnj0b")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UnlockPanel_deprecated"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator" type="HSeparator" parent="UnlockPanel_deprecated/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_llf63")
+
+[node name="Label" type="Label" parent="UnlockPanel_deprecated/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_fonts/font = ExtResource("4_soxyq")
+theme_override_font_sizes/font_size = 20
+text = "Unlock skin?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UnlockPanel_deprecated/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="UnlockPanel_deprecated/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_soxyq")
+theme_override_font_sizes/font_size = 20
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkinTexture" type="TextureRect" parent="UnlockPanel_deprecated/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = SubResource("AtlasTexture_w5h52")
+expand_mode = 2
+
+[node name="HSeparator3" type="HSeparator" parent="UnlockPanel_deprecated/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_bvfio")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UnlockPanel_deprecated/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="UnlockPanel_deprecated/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_dcs63")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Yes"
+
+[node name="Label" type="Label" parent="UnlockPanel_deprecated/VBoxContainer/HBoxContainer/Button"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_soxyq")
+text = "Yes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button2" type="Button" parent="UnlockPanel_deprecated/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_dcs63")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "No"
+
+[node name="Label" type="Label" parent="UnlockPanel_deprecated/VBoxContainer/HBoxContainer/Button2"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_soxyq")
+text = "No"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="UnlockPanel_deprecated/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ltopa")
+
+[node name="VSeparator3" type="VSeparator" parent="UnlockPanel_deprecated"]
+layout_mode = 2
+size_flags_horizontal = 7
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dnj0b")
+
+[node name="UnlockPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 340.0
+offset_top = 210.0
+offset_right = -340.0
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UnlockPanel"]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 600.0
+offset_bottom = 110.0
+theme_override_fonts/font = ExtResource("4_soxyq")
+theme_override_font_sizes/font_size = 30
+text = "Do you wanto to unlock the skin
+for {amount} coins?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkinTexture" type="TextureRect" parent="UnlockPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -35.0
+offset_right = 45.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+texture = SubResource("AtlasTexture_oo3fi")
+stretch_mode = 4
+script = ExtResource("5_ioo40")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UnlockPanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -80.0
+offset_right = 150.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 3
+
+[node name="AcceptUnlockButton" type="Button" parent="UnlockPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_dcs63")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Yes"
+
+[node name="Label" type="Label" parent="UnlockPanel/HBoxContainer/AcceptUnlockButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_soxyq")
+text = "Yes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="UnlockPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 7
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dnj0b")
+
+[node name="DenyUnlockButton" type="Button" parent="UnlockPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_dcs63")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "No"
+
+[node name="Label" type="Label" parent="UnlockPanel/HBoxContainer/DenyUnlockButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_soxyq")
+text = "No"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnlockErrorPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 340.0
+offset_top = 210.0
+offset_right = -340.0
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UnlockErrorPanel"]
+layout_mode = 2
+offset_top = 60.0
+offset_right = 600.0
+offset_bottom = 150.0
+theme_override_fonts/font = ExtResource("4_soxyq")
+theme_override_font_sizes/font_size = 30
+text = "Sorry, but you don't have enough
+ coins to buy this sking"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseErrorButton" type="Button" parent="UnlockErrorPanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -48.5
+offset_top = -120.0
+offset_right = 48.5
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+theme = ExtResource("3_dcs63")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Close"
+
+[node name="Label" type="Label" parent="UnlockErrorPanel/CloseErrorButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_soxyq")
+text = "Yes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnlockSuccessfulPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 340.0
+offset_top = 210.0
+offset_right = -340.0
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UnlockSuccessfulPanel"]
+layout_mode = 2
+offset_top = 60.0
+offset_right = 600.0
+offset_bottom = 150.0
+theme_override_fonts/font = ExtResource("4_soxyq")
+theme_override_font_sizes/font_size = 30
+text = "The process was successful.
+You've unlocked a new skin!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseSuccessfulButton" type="Button" parent="UnlockSuccessfulPanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -48.5
+offset_top = -120.0
+offset_right = 48.5
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+theme = ExtResource("3_dcs63")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Close"
+
+[node name="Label" type="Label" parent="UnlockSuccessfulPanel/CloseSuccessfulButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_soxyq")
+text = "Yes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="UnlockPanel/HBoxContainer/AcceptUnlockButton" to="." method="_on_button_accept_unlock_pressed"]
+[connection signal="pressed" from="UnlockPanel/HBoxContainer/DenyUnlockButton" to="." method="_on_button_close_pressed"]
+[connection signal="pressed" from="UnlockErrorPanel/CloseErrorButton" to="." method="_on_button_close_pressed"]
+[connection signal="pressed" from="UnlockSuccessfulPanel/CloseSuccessfulButton" to="." method="_on_button_close_pressed"]

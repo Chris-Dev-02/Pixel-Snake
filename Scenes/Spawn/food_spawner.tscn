@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://ce7ul2ixvajvb"]
+
+[node name="FoodSpawner" type="Node2D"]

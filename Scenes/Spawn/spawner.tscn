@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3 uid="uid://duogld2g4setv"]
+
+[ext_resource type="Script" path="res://Scripts/Spawn/spawner.gd" id="1_bxect"]
+[ext_resource type="PackedScene" uid="uid://lvr0jfod47d0" path="res://Scenes/Spawn/food.tscn" id="2_w25nd"]
+[ext_resource type="Script" path="res://Scripts/Spawn/spawneable_config.gd" id="3_xwnct"]
+[ext_resource type="PackedScene" uid="uid://cs8suy8vh08uw" path="res://Scenes/Spawn/coin.tscn" id="4_47a0i"]
+[ext_resource type="PackedScene" uid="uid://dspgybxclnkk4" path="res://Scenes/Spawn/wall.tscn" id="5_qnlbw"]
+
+[sub_resource type="Resource" id="Resource_bjrf5"]
+script = ExtResource("3_xwnct")
+id = "Food"
+scene = ExtResource("2_w25nd")
+use_spawn_times_per_difficulty = false
+spawn_time_default = 5.0
+spawn_times = {
+0: 1.0,
+1: 2.0,
+2: 3.0,
+3: 4.0
+}
+use_max_instances_per_difficulty = false
+max_instances_default = 3
+max_instances = {}
+auto_despawn_enabled = false
+use_despawn_times_per_difficulty = false
+despawn_time_default = 10.0
+despawn_times = {}
+
+[sub_resource type="Resource" id="Resource_34wgu"]
+script = ExtResource("3_xwnct")
+id = "Coin"
+scene = ExtResource("4_47a0i")
+use_spawn_times_per_difficulty = false
+spawn_time_default = 5.0
+spawn_times = {
+0: 1.0,
+1: 2.0,
+2: 3.0,
+3: 4.0
+}
+use_max_instances_per_difficulty = false
+max_instances_default = 3
+max_instances = {}
+auto_despawn_enabled = false
+use_despawn_times_per_difficulty = false
+despawn_time_default = 10.0
+despawn_times = {}
+
+[sub_resource type="Resource" id="Resource_5h2ec"]
+script = ExtResource("3_xwnct")
+id = "Wall"
+scene = ExtResource("5_qnlbw")
+use_spawn_times_per_difficulty = false
+spawn_time_default = 5.0
+spawn_times = {
+0: 1.0,
+1: 2.0,
+2: 3.0,
+3: 4.0
+}
+use_max_instances_per_difficulty = false
+max_instances_default = 3
+max_instances = {}
+auto_despawn_enabled = false
+use_despawn_times_per_difficulty = false
+despawn_time_default = 10.0
+despawn_times = {}
+
+[node name="Spawner" type="Node2D"]
+script = ExtResource("1_bxect")
+spawnables_config = Array[ExtResource("3_xwnct")]([SubResource("Resource_bjrf5"), SubResource("Resource_34wgu"), SubResource("Resource_5h2ec")])

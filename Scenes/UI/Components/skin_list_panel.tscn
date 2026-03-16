@@ -1,0 +1,104 @@
+[gd_scene load_steps=2 format=3 uid="uid://cka1ltta1lxk6"]
+
+[ext_resource type="PackedScene" uid="uid://b8mcqwdhr1y75" path="res://Scenes/UI/Components/skin_selector.tscn" id="1_gpuf8"]
+
+[node name="skin_list_panel" type="VBoxContainer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -233.0
+offset_right = 350.0
+offset_bottom = 233.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+
+[node name="ThemeSelector" parent="HBoxContainer" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+amount = 2
+
+[node name="ThemeSelector2" parent="HBoxContainer" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+local_theme = 1
+amount = 22
+
+[node name="ThemeSelector3" parent="HBoxContainer" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+local_theme = 2
+amount = 44
+
+[node name="ThemeSelector4" parent="HBoxContainer" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+local_theme = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="ThemeSelector" parent="HBoxContainer2" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+local_theme = 4
+
+[node name="ThemeSelector2" parent="HBoxContainer2" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+local_theme = 5
+
+[node name="ThemeSelector3" parent="HBoxContainer2" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+local_theme = 6
+
+[node name="ThemeSelector4" parent="HBoxContainer2" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+local_theme = 7
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="ThemeSelector" parent="HBoxContainer3" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+local_theme = 8
+
+[node name="ThemeSelector2" parent="HBoxContainer3" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+local_theme = 9
+
+[node name="ThemeSelector3" parent="HBoxContainer3" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+local_theme = 10
+
+[node name="ThemeSelector4" parent="HBoxContainer3" instance=ExtResource("1_gpuf8")]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 6
+local_theme = 11
+amount = 10

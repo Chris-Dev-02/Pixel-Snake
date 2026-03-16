@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://cf3cj8cwgfulg"]
+
+[ext_resource type="Script" path="res://Scripts/Player/snake_segment.gd" id="1_2biro"]
+[ext_resource type="Texture2D" uid="uid://cfpja0jgq825u" path="res://Assets/Sprites/snake_assets_old.png" id="2_codrg"]
+[ext_resource type="Script" path="res://Scripts/skin_texture_sprite.gd" id="3_yu3df"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3fme6"]
+radius = 15.0
+
+[node name="SnakeSegment" type="Area2D"]
+script = ExtResource("1_2biro")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_codrg")
+hframes = 12
+vframes = 5
+script = ExtResource("3_yu3df")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_3fme6")

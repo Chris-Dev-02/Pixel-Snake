@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bf5ptrkr7inbl"]
+
+[ext_resource type="PackedScene" uid="uid://c74n4aurv8ps4" path="res://Scenes/UI/Components/main_panel.tscn" id="1_8jw4q"]
+[ext_resource type="PackedScene" uid="uid://7jdanfx7h3i7" path="res://Scenes/UI/Components/skin_panel.tscn" id="2_e6v0d"]
+[ext_resource type="PackedScene" uid="uid://cj3lhtnei5hdf" path="res://Scenes/UI/Components/difficulty_panel.tscn" id="3_to6ap"]
+
+[node name="StartMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" parent="." node_paths=PackedStringArray("select_difficulty", "select_skin") instance=ExtResource("1_8jw4q")]
+layout_mode = 1
+select_difficulty = NodePath("../DifficultyPanel")
+select_skin = NodePath("../SkinPanel")
+
+[node name="DifficultyPanel" parent="." node_paths=PackedStringArray("main_panel") instance=ExtResource("3_to6ap")]
+layout_mode = 1
+main_panel = NodePath("../MainPanel")
+
+[node name="SkinPanel" parent="." node_paths=PackedStringArray("main_panel") instance=ExtResource("2_e6v0d")]
+layout_mode = 1
+main_panel = NodePath("../MainPanel")

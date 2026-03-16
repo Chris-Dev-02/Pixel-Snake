@@ -1,0 +1,124 @@
+[gd_scene load_steps=7 format=3 uid="uid://by3kyxhkvj42o"]
+
+[ext_resource type="Script" path="res://Scripts/watch_ad_panel.gd" id="1_ehv86"]
+[ext_resource type="Texture2D" uid="uid://p0kf2q138wwq" path="res://Assets/Sprites/Buttons.png" id="2_6765d"]
+[ext_resource type="Theme" uid="uid://cxxnpin1le5ga" path="res://SavedProps/Themes/Buttons/LargeButtonTheme.tres" id="3_3kj7o"]
+[ext_resource type="FontFile" uid="uid://djcxilhsly26p" path="res://Assets/Fonts/Pixellari.ttf" id="3_nq31w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bte4k"]
+atlas = ExtResource("2_6765d")
+region = Rect2(32, 0, 64, 32)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r04px"]
+
+[node name="WatchAdPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ehv86")
+
+[node name="Background" type="TextureRect" parent="."]
+self_modulate = Color(0, 0, 0, 0.615686)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_bte4k")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 340.0
+offset_top = 210.0
+offset_right = -340.0
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 0
+offset_top = 60.0
+offset_right = 600.0
+offset_bottom = 150.0
+theme_override_fonts/font = ExtResource("3_nq31w")
+theme_override_font_sizes/font_size = 30
+text = "Get {amount} coins for 
+watching a short ad?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -110.0
+offset_right = 150.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 3
+
+[node name="AcceptWatchButton" type="Button" parent="Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_3kj7o")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Yes"
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/AcceptWatchButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_nq31w")
+text = "Yes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 7
+theme_override_styles/separator = SubResource("StyleBoxEmpty_r04px")
+
+[node name="DenyWatchButton" type="Button" parent="Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_3kj7o")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "No"
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/DenyWatchButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_nq31w")
+text = "No"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Control/HBoxContainer/AcceptWatchButton" to="." method="_on_accept_watch_button_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/DenyWatchButton" to="." method="_on_deny_watch_button_pressed"]

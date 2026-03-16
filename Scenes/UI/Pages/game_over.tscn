@@ -1,0 +1,193 @@
+[gd_scene load_steps=7 format=3 uid="uid://bun1hpnp1b2bm"]
+
+[ext_resource type="Script" path="res://Scripts/UI/game_over.gd" id="1_60f7k"]
+[ext_resource type="Theme" uid="uid://cmsxd5vj3121" path="res://SavedProps/Themes/Buttons/XLargeButtonTheme.tres" id="1_oe7pc"]
+[ext_resource type="Theme" uid="uid://b2c7pqcvr5bqu" path="res://SavedProps/Themes/Buttons/XXLargeButtonTheme.tres" id="2_fjyo7"]
+[ext_resource type="FontFile" uid="uid://djcxilhsly26p" path="res://Assets/Fonts/Pixellari.ttf" id="2_xrch4"]
+[ext_resource type="PackedScene" uid="uid://by3kyxhkvj42o" path="res://Scenes/UI/Components/watch_ad_panel.tscn" id="3_p3ofc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p364v"]
+
+[node name="GameOverUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_60f7k")
+
+[node name="GameOverTitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -401.0
+offset_top = -187.5
+offset_right = 401.0
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_xrch4")
+theme_override_font_sizes/font_size = 140
+text = "GAME OVER
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GoToMainMenuButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_oe7pc")
+
+[node name="Label" type="Label" parent="HBoxContainer/GoToMainMenuButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -13.0
+offset_right = 40.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_xrch4")
+theme_override_font_sizes/font_size = 40
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_p364v")
+
+[node name="PlayAdButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_oe7pc")
+
+[node name="Label" type="Label" parent="HBoxContainer/PlayAdButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -13.0
+offset_right = 40.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_xrch4")
+theme_override_font_sizes/font_size = 40
+text = "AD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoToMainMenuButton" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -199.0
+offset_top = 40.0
+offset_right = 199.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_fjyo7")
+
+[node name="Label" type="Label" parent="GoToMainMenuButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -13.0
+offset_right = 40.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "GO TO MAIN MENU"
+
+[node name="Control" parent="." node_paths=PackedStringArray("game_over_panel") instance=ExtResource("3_p3ofc")]
+visible = false
+layout_mode = 1
+game_over_panel = NodePath("..")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = 40.0
+offset_right = 175.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GoToMainMenuButton" type="Button" parent="HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_oe7pc")
+
+[node name="Label" type="Label" parent="HBoxContainer2/GoToMainMenuButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -13.0
+offset_right = 40.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_xrch4")
+theme_override_font_sizes/font_size = 40
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="HBoxContainer/GoToMainMenuButton" to="." method="_on_go_to_main_menu_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/PlayAdButton" to="." method="_on_play_ad_button_pressed"]
+[connection signal="pressed" from="HBoxContainer2/GoToMainMenuButton" to="." method="_on_go_to_main_menu_button_pressed"]
+
+[editable path="Control"]
